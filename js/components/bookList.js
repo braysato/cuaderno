@@ -43,7 +43,7 @@ export function NotebookList(onNavigate) {
                 li.appendChild(date);
                 li.style.cursor = 'pointer';
                 li.addEventListener('click', () => {
-                    onNavigate('book', { notebookId: notebook.id });
+                    onNavigate('notebook', { notebookId: notebook.id });
                 });
                 ul.appendChild(li);
             });

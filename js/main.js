@@ -1,5 +1,5 @@
 import { NotebookList } from './components/bookList.js';
-import { Book } from './components/book.js';
+import { Notebook } from './components/notebook.js';
 import { dbService } from './services/indexedDB.js';
 import { DataLoader } from './services/dataLoader.js';
 
@@ -13,9 +13,9 @@ function navigate(view, data = {}) {
     if (view === 'list') {
         const notebookList = NotebookList(navigate);
         app.appendChild(notebookList);
-    } else if (view === 'book') {
-        const book = Book(navigate, data);
-        app.appendChild(book);
+    } else if (view === 'notebook') {
+        const notebook = Notebook(navigate, data);
+        app.appendChild(notebook);
     }
 }
 
@@ -37,9 +37,9 @@ async function init() {
         console.log(`📚 ${notebooks.length} cuadernos encontrados en IndexedDB`);
     }
     
-    window.addEventListener('beforeunload', async (e) => {
-        console.log('💾 Exportando datos antes de cerrar...');
-        await DataLoader.exportToFiles();
+    window.addEventListener('beforeunload', (e) => {
+        console.log('💾 Guardando datos antes de cerrar...');
+        DataLoader.exportToFiles();
     });
     
     navigate('list');
@@ -47,4 +47,7 @@ async function init() {
 
 init();
 
-window.exportData = () => DataLoader.exportToFiles();
+window.exportData = () => {
+    console.log('💾 Exportando datos manualmente...');
+    DataLoader.exportToFiles();
+};

@@ -47,8 +47,23 @@
 .book-list h1 {
     width: 50%;
     text-align: center;
-    margin-bottom: 10px;    
-    border-bottom: 1px solid var(--color-blue);
+    margin-bottom: 10px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.book-list h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, 
+        transparent 0%, 
+        #d0d0d0 20%, 
+        #d0d0d0 80%, 
+        transparent 100%);
 }
 
 #new-book {
@@ -63,13 +78,16 @@
 
 #name-new-book {
     border: none;
-    border-bottom: 2px solid var(--color-blue);
+    border-bottom: 1px solid #d0d0d0;
     outline: none;
     padding: 8px 4px;
     background: transparent;
     color: var(--color-dark);
-    font-size: 16px;
-    transition: border-bottom-color 0.3s ease;
+    transition: border-color 0.3s;
+}
+
+#name-new-book:focus {
+    border-bottom: 1px solid #b0b0b0;
 }
 
 #name-new-book::placeholder {

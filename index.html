@@ -6,17 +6,19 @@
     <title>Cuaderno</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="stylesheet" href="css/bookList.css">
-    <link rel="stylesheet" href="css/book.css">
-    <link rel="stylesheet" href="css/reference.css">
-    <link rel="stylesheet" href="css/sheet.css">
-    <link rel="stylesheet" href="css/link.css">
+    <link rel="stylesheet" href="css/notebook.css">
 </head>
 <body>
     <div id="app"></div>
     
+    <script>
+        fetch('assets/icons.svg')
+            .then(r => r.text())
+            .then(svg => document.body.insertAdjacentHTML('afterbegin', svg));
+    </script>
     <script type="module" src="js/main.js"></script>
 </body>
 </html>
